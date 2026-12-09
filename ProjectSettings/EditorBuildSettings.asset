@@ -4,5 +4,14 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Beginning UI.unity
+    guid: 862051de32d23e84a9576bbf0e9309ee
+  - enabled: 1
+    path: Assets/Scenes/Tutorial level.unity
+    guid: 0545b79051ab76a448c8fad87c3a274d
+  - enabled: 1
+    path: Assets/EditorFiles/Level Editor.unity
+    guid: 183999e526be2e243a8d196bca5490c5
   m_configObjects: {}
