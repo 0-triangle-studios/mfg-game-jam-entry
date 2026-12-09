@@ -8,6 +8,8 @@ public class Movement : MonoBehaviour
 
     public Transform orient, player;
 
+    [SerializeField] private Rigidbody playrb;
+
     float Xaxis, Yaxis;
 
     public int camdist;
@@ -21,6 +23,7 @@ public class Movement : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = true;
         camdist = 0;
+        playrb = player.GetComponent<Rigidbody>();
     }
 
     void Update()
@@ -41,18 +44,28 @@ public class Movement : MonoBehaviour
         transform.rotation = Quaternion.Euler(Xaxis, Yaxis, 0);
         orient.rotation = Quaternion.Euler(0, Yaxis, 0);
         transform.position = player.position + new Vector3(0, camdist, 0);
-        if (Input.GetKeyDown(KeyCode.G) || Input.GetMouseButtonDown(0))
+        if (Input.GetKeyDown(KeyCode.G))
         {
             camdist += 1;
         }
-        if (Input.GetKeyDown(KeyCode.H) || Input.GetMouseButtonDown(1))
+        if (Input.GetKeyDown(KeyCode.H))
         {
             camdist -= 1;
         }
         camdist = Mathf.Clamp(camdist, 0, 4);
 
-        //handling items
-        if (Input.GetKeyDown(KeyCode.E) == true && Physics.Raycast(orient.transform.position, gameObject.transform.forward, out RaycastHit item, 3f))
+        //handling items and input
+        Physics.Raycast(
+            orient.transform.position, 
+            gameObject.transform.forward, 
+        out RaycastHit item, 3f);
+        //input
+        if (Input.GetKeyDown(KeyCode.Space)) {
+            Debug.Log(transform.forward * item.distance);
+            playrb.AddRelativeForce(-200 * transform.forward / item.distance, ForceMode.Force);
+        }
+        //items
+        if (Input.GetKeyDown(KeyCode.E))
         {
             Debug.Log("map");
             if (item.collider.gameObject.name == "Map")
