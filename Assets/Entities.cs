@@ -12,7 +12,7 @@ public class Entities : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if (Entity.name == "Map")
         {
@@ -34,14 +34,14 @@ public class Entities : MonoBehaviour
             }
         }
 
-        
+
     }
 
     void OnTriggerEnter(Collider x)
     {
         if (Entity.tag == "Finish")
         {
-            if(x.gameObject.tag == "Player")
+            if (x.gameObject.tag == "Player")
             {
                 GameObject.Find("OutcomeGood").transform.localScale = new Vector3(1, 1, 1);
                 GameObject.Find("OutcomeBad").transform.localScale = new Vector3(0, 0, 0);

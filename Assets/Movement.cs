@@ -14,7 +14,7 @@ public class Movement : MonoBehaviour
 
     public int camdist;
 
-    public GameObject PauseMenu, canvas;
+    public GameObject PauseMenu, canvas, ClickPointer;
     void Start()
     {// setting up
         Yaxis = 180;
@@ -61,8 +61,9 @@ public class Movement : MonoBehaviour
         out RaycastHit item, 3f);
         //input
         if (Input.GetKeyDown(KeyCode.Space)) {
-            Debug.Log(transform.forward * item.distance);
-            playrb.AddRelativeForce(-200 * transform.forward / item.distance, ForceMode.Force);
+            //move the player
+            playrb.AddRelativeForce(-200 * transform.forward / Mathf.Sqrt(item.distance), ForceMode.Force);
+            //create marker object
         }
         //items
         if (Input.GetKeyDown(KeyCode.E))
