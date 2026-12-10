@@ -62,9 +62,11 @@ public class Movement : MonoBehaviour
         //input
         if (Input.GetKeyDown(KeyCode.Space)) {
             //move the player
-            playrb.AddRelativeForce(-200 * transform.forward / Mathf.Sqrt(item.distance), ForceMode.Force);
+            //tmpdist should be constant, only isn't because Sqrt() is a Runtime function
+            float tmpdist = 1 / Mathf.Sqrt(item.distance);
+            playrb.AddRelativeForce(-200 * tmpdist * transform.forward, ForceMode.Force);
             //create marker object
-            ClickPointer.GetComponent<ClickPointer>().SummonClickPointer(item.point, item.normal);
+            ClickPointer.GetComponent<ClickPointer>().SummonClickPointer(item.point, item.normal, tmpdist/2);
         }
         //items
         if (Input.GetKeyDown(KeyCode.E))
