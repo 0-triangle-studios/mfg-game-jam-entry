@@ -2,39 +2,43 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Entities : MonoBehaviour
+public class Objects : MonoBehaviour
 {
     private GameObject Entity;
+    [SerializeField] bool Init;
     // Start is called before the first frame update
     void Start()
     {
         Entity = gameObject;
+        Init = true;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (Entity.name == "Map")
+        if (Init && (Entity.name == "Collectible" || Entity.tag == "Finish"))
         {
             Entity.transform.localEulerAngles += new Vector3(0, 0.5f, 0);
         }
-        if (Entity.name == "Door")
-        {
-            if (Entity.transform.Find("Handle").transform.localEulerAngles.z >= 89)
-            {
-                if (Entity.transform.localEulerAngles.z <= 180)//entity rotation is used as a check because I cannot use local variables for some goddamn reason
-                {
-                    Entity.transform.position += new Vector3(0, 0, -0.025f);
-                    Entity.transform.localEulerAngles += new Vector3(0, 0, 2.25f);//this line would be useless if it didn't have a use
-                }
-            }
-            else
-            {
-                Entity.transform.Find("Handle").transform.localEulerAngles = Vector3.Slerp(Entity.transform.Find("Handle").transform.localEulerAngles, new Vector3(0, 0, 90), 0.025f);
-            }
+    }
+
+    public void UseAsItem(bool pickup, GameObject parent) {
+        if (pickup) { 
+            gameObject.transform.SetParent(parent.transform, true);
+            Init = false;
+            gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezePosition;
+        } else {
+            gameObject.transform.SetParent(null);
+            gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
         }
+    }
 
-
+    void OnCollisionEnter(Collision x) {
+        if (x.gameObject.tag == "GameController") {
+            x.gameObject.GetComponent<Entities>().enabled = true;
+        } else if (x.gameObject.tag == "Untagged") {
+            UseAsItem(false, null);
+        }
     }
 
     void OnTriggerEnter(Collider x)
@@ -46,6 +50,7 @@ public class Entities : MonoBehaviour
                 GameObject.Find("OutcomeGood").transform.localScale = new Vector3(1, 1, 1);
                 GameObject.Find("OutcomeBad").transform.localScale = new Vector3(0, 0, 0);
                 Cursor.lockState = CursorLockMode.None;
+                GameObject.Find("Main Camera").GetComponent<Movement>().enabled = false;
             }
         }
     }

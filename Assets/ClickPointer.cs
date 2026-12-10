@@ -5,6 +5,7 @@ using UnityEngine;
 public class ClickPointer : MonoBehaviour
 {
     public bool IsOriginal;
+    public float HaloAlpha;
     Transform halo, ball;
     Vector3 OrigHaloScale, OrigBallScale;
     // Start is called before the first frame update
@@ -38,7 +39,7 @@ public class ClickPointer : MonoBehaviour
             
             //scale effects
             ball.localScale = Vector3.MoveTowards(ball.localScale, OrigBallScale / 2, 0.08f);
-            halo.localScale = Vector3.MoveTowards(halo.localScale, OrigHaloScale * 2, 0.08f);
+            halo.localScale = Vector3.MoveTowards(halo.localScale, OrigHaloScale * 2, 0.04f/HaloAlpha);
         }
     }
 
@@ -46,6 +47,7 @@ public class ClickPointer : MonoBehaviour
         //setup click pointer object
         GameObject summoned = GameObject.Instantiate(gameObject, pos, Quaternion.LookRotation(fdir));
         summoned.transform.localScale *= size;
+        summoned.GetComponent<ClickPointer>().HaloAlpha = size;
         //activate animation
         summoned.GetComponent<ClickPointer>().IsOriginal = false;
     }

@@ -14,11 +14,7 @@ public class Entities : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (Entity.name == "Map")
-        {
-            Entity.transform.localEulerAngles += new Vector3(0, 0.5f, 0);
-        }
-        if (Entity.name == "Door")
+        if (Entity.tag == "GameController")
         {
             if (Entity.transform.Find("Handle").transform.localEulerAngles.z >= 89)
             {
@@ -35,18 +31,5 @@ public class Entities : MonoBehaviour
         }
 
 
-    }
-
-    void OnTriggerEnter(Collider x)
-    {
-        if (Entity.tag == "Finish")
-        {
-            if (x.gameObject.tag == "Player")
-            {
-                GameObject.Find("OutcomeGood").transform.localScale = new Vector3(1, 1, 1);
-                GameObject.Find("OutcomeBad").transform.localScale = new Vector3(0, 0, 0);
-                Cursor.lockState = CursorLockMode.None;
-            }
-        }
     }
 }

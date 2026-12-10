@@ -15,6 +15,8 @@ public class Movement : MonoBehaviour
     public int camdist;
 
     public GameObject PauseMenu, canvas, ClickPointer;
+
+    float TimeSinceLastJump;
     void Start()
     {// setting up
         Yaxis = 180;
@@ -24,6 +26,7 @@ public class Movement : MonoBehaviour
         Cursor.visible = true;
         camdist = 0;
         playrb = player.GetComponent<Rigidbody>();
+        TimeSinceLastJump = 0;
     }
 
     void Update()
@@ -60,10 +63,12 @@ public class Movement : MonoBehaviour
             gameObject.transform.forward, 
         out RaycastHit item, 3f);
         //input
-        if (Input.GetKeyDown(KeyCode.Space)) {
+        TimeSinceLastJump += Time.deltaTime;
+        if (Input.GetKeyDown(KeyCode.Space) && TimeSinceLastJump >= 0f) {
             //move the player
             //tmpdist should be constant, only isn't because Sqrt() is a Runtime function
             float tmpdist = 1 / Mathf.Sqrt(item.distance);
+            TimeSinceLastJump = -tmpdist/2;
             playrb.AddRelativeForce(-200 * tmpdist * transform.forward, ForceMode.Force);
             //create marker object
             ClickPointer.GetComponent<ClickPointer>().SummonClickPointer(item.point, item.normal, tmpdist/2);
@@ -72,11 +77,9 @@ public class Movement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {
             Debug.Log("map");
-            if (item.collider.gameObject.name == "Map")
+            if (item.collider.gameObject.tag == "GameController")
             {
-                GameObject.Find("Display").transform.localScale = new Vector3(1, 1, 1);
-                Destroy(item.collider.gameObject);
-                
+                item.collider.gameObject.GetComponent<Objects>().UseAsItem(true, gameObject);
             }
             if (item.collider.gameObject.name == "Door")
             {
