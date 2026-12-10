@@ -64,6 +64,7 @@ public class Movement : MonoBehaviour
             //move the player
             playrb.AddRelativeForce(-200 * transform.forward / Mathf.Sqrt(item.distance), ForceMode.Force);
             //create marker object
+            ClickPointer.GetComponent<ClickPointer>().SummonClickPointer(item.point, item.normal);
         }
         //items
         if (Input.GetKeyDown(KeyCode.E))
