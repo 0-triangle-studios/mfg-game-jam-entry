@@ -5,6 +5,7 @@ using UnityEngine;
 public class Objects : MonoBehaviour
 {
     private GameObject Entity;
+    public GameObject FinishUI;
     [SerializeField] bool Init;
     // Start is called before the first frame update
     void Start()
@@ -47,10 +48,7 @@ public class Objects : MonoBehaviour
         {
             if (x.gameObject.tag == "Player")
             {
-                GameObject.Find("OutcomeGood").transform.localScale = new Vector3(1, 1, 1);
-                GameObject.Find("OutcomeBad").transform.localScale = new Vector3(0, 0, 0);
-                Cursor.lockState = CursorLockMode.None;
-                GameObject.Find("Main Camera").GetComponent<Movement>().enabled = false;
+                FinishUI.GetComponent<StartUI>().ActivateFinish();
             }
         }
     }

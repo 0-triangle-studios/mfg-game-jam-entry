@@ -86,14 +86,6 @@ public class Movement : MonoBehaviour
                 item.collider.gameObject.GetComponent<Entities>().enabled = true;
             }
         }
-
-        //pausing the game
-        if (Input.GetKeyDown(KeyCode.Escape) == true)
-        {
-            PauseMenu.SetActive(true);
-            GameObject.Find("GameMenu").SetActive(false);
-            Cursor.lockState = CursorLockMode.None;
-        }
     }
     public void CamReset(int Amount)
     {

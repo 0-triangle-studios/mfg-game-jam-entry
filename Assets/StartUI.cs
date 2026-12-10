@@ -19,26 +19,48 @@ public class StartUI : MonoBehaviour
     }
     
     //This is for the menu in game
-    public GameObject EndUI;
+    [SerializeField] bool IsEndUI;
+    private GameObject OutGood;
+    public GameObject PauseMenu, GameMenu;
 
     public void SetCursor()
     {
         Cursor.lockState = CursorLockMode.Locked;
     }
+
+    public void ActivateFinish() {
+        //hide all other uis
+        PauseMenu.SetActive(false);
+        GameMenu.SetActive(false);
+        //show finish ui
+        OutGood.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        GameObject.Find("Main Camera").GetComponent<Movement>().enabled = false;
+    }
+
+    public void ActivatePause() {
+        GameMenu.SetActive(false);
+        PauseMenu.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+    }
     void Start()
     {
-
+        if (IsEndUI) {
+        OutGood = transform.Find("OutcomeGood").gameObject;
+        PauseMenu = GameObject.Find("PauseMenu");
+        GameMenu = GameObject.Find("GameMenu");
+        OutGood.SetActive(false);
+        GameMenu.SetActive(true);
+        PauseMenu.SetActive(false);
+        }
     }
 
     void Update()
     {
-        if(gameObject.tag == "EditorOnly")
+        //pausing the game, the End UI also handles the pause ui
+        if (IsEndUI && Input.GetKeyDown(KeyCode.Escape) == true)
         {
-            if(transform.Find("OutcomeBad").transform.localScale == new Vector3(0, 0, 0) && transform.Find("OutcomeGood").transform.localScale == new Vector3(0, 0, 0))
-            {
-                EndUI.SetActive(false);
-            }
-            else { EndUI.SetActive(true); }
+            ActivatePause();
         }
     }
 }
