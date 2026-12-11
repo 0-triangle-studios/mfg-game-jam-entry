@@ -6,7 +6,7 @@ Task List:
 
 Third last day:
     [] Create the object movement system and door system (redesign Entities.cs)
-    Create some levels
+    -: Create some levels
     [] Fix any remaining movement issues
     Make an unclickable object system
 Second last day:

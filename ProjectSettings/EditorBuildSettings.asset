@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Beginning UI.unity
     guid: 862051de32d23e84a9576bbf0e9309ee
   - enabled: 1
-    path: Assets/Scenes/Tutorial level.unity
+    path: Assets/Scenes/Testing Environment.unity
     guid: 0545b79051ab76a448c8fad87c3a274d
   m_configObjects: {}

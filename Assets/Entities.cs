@@ -16,20 +16,22 @@ public class Entities : MonoBehaviour
     {
         if (Entity.tag == "GameController")
         {
-            if (Entity.transform.Find("Handle").transform.localEulerAngles.z >= 89)
+            Transform handle = Entity.transform.Find("Handle");
+            handle.GetComponent<MeshRenderer>().enabled = true;
+            if (handle.transform.localEulerAngles.z >= 89)
             {
+                //fast open
                 if (Entity.transform.localEulerAngles.z <= 180)//entity rotation is used as a check because I cannot use local variables for some goddamn reason
                 {
-                    Entity.transform.position += new Vector3(0, 0, -0.025f);
-                    Entity.transform.localEulerAngles += new Vector3(0, 0, 2.25f);//this line would be useless if it didn't have a use
+                    Entity.transform.position += new Vector3(0, 0, -0.05f);
+                    Entity.transform.localEulerAngles += new Vector3(0, 0, 5.5f);//this line would be useless if it didn't have a use
                 }
             }
             else
             {
-                Entity.transform.Find("Handle").transform.localEulerAngles = Vector3.Slerp(Entity.transform.Find("Handle").transform.localEulerAngles, new Vector3(0, 0, 90), 0.025f);
+                //slow turn
+                handle.transform.localEulerAngles = Vector3.Slerp(handle.transform.localEulerAngles, new Vector3(0, 0, 90), 0.05f);
             }
         }
-
-
     }
 }

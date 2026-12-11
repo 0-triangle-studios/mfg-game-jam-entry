@@ -37,6 +37,7 @@ public class Objects : MonoBehaviour
     void OnCollisionEnter(Collision x) {
         if (x.gameObject.tag == "GameController") {
             x.gameObject.GetComponent<Entities>().enabled = true;
+            GameObject.Destroy(gameObject);
         } else if (x.gameObject.tag == "Untagged") {
             UseAsItem(false, null);
         }

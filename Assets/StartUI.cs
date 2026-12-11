@@ -19,6 +19,8 @@ public class StartUI : MonoBehaviour
     }
     
     //This is for the menu in game
+    //All the menu in game is actually routed through FinishUI instead of the root canvas
+    //This is a bad design choice, never ever do this
     [SerializeField] bool IsEndUI;
     private GameObject OutGood;
     public GameObject PauseMenu, GameMenu;

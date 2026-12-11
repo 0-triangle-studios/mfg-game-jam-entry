@@ -8,7 +8,7 @@ public class Movement : MonoBehaviour
 
     public Transform orient, player;
 
-    [SerializeField] private Rigidbody playrb;
+    Rigidbody playrb;
 
     float Xaxis, Yaxis;
 
@@ -49,11 +49,11 @@ public class Movement : MonoBehaviour
         transform.position = player.position + new Vector3(0, camdist, 0);
         if (Input.GetKeyDown(KeyCode.G))
         {
-            camdist += 1;
+            camdist += 2;
         }
         if (Input.GetKeyDown(KeyCode.H))
         {
-            camdist -= 1;
+            camdist -= 2;
         }
         camdist = Mathf.Clamp(camdist, 0, 4);
 
@@ -67,7 +67,8 @@ public class Movement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && TimeSinceLastJump >= 0f) {
             //move the player
             //tmpdist should be constant, only isn't because Sqrt() is a Runtime function
-            float tmpdist = 1 / Mathf.Sqrt(item.distance);
+            float tmpdist = 1f / Mathf.Sqrt(item.distance);
+            if (float.IsInfinity(tmpdist)) {tmpdist = 0f;}
             TimeSinceLastJump = -tmpdist/2;
             playrb.AddRelativeForce(-200 * tmpdist * transform.forward, ForceMode.Force);
             //create marker object
