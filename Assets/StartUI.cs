@@ -11,12 +11,6 @@ public class StartUI : MonoBehaviour
     {
         SceneManager.LoadScene(scene);
     }
-
-    public void Quit()
-    {
-        Application.Quit();
-        Debug.Log("Closing app");
-    }
     
     //This is for the menu in game
     //All the menu in game is actually routed through FinishUI instead of the root canvas
@@ -44,6 +38,7 @@ public class StartUI : MonoBehaviour
         GameMenu.SetActive(false);
         PauseMenu.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
+        GameObject.Find("Main Camera").GetComponent<Movement>().enabled = false;
     }
     void Start()
     {

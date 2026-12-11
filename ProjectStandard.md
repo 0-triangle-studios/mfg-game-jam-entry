@@ -13,7 +13,7 @@ Second last day:
     -- Make some meshes for the click pointer
     -- Make some bg music
     Make SFX
-    Make some actual non shit ui
+    [] Make some good, actually usable ui
     Make All Required Levels
 Last day:
     Testing and Feedback

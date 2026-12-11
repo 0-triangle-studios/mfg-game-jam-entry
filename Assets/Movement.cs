@@ -32,8 +32,8 @@ public class Movement : MonoBehaviour
     void Update()
     {
         //getting mouse input
-        Yaxis += Input.GetAxisRaw("Mouse X") * Time.deltaTime * sen / canvas.transform.localScale.z;
-        Xaxis -= Input.GetAxisRaw("Mouse Y") * Time.deltaTime * sen / canvas.transform.localScale.z;
+        Yaxis += Input.GetAxisRaw("Mouse X") * Time.deltaTime * sen * canvas.transform.localScale.z;
+        Xaxis -= Input.GetAxisRaw("Mouse Y") * Time.deltaTime * sen * canvas.transform.localScale.z;
         if (camdist > 2)
         {
             Xaxis = Mathf.Clamp(Xaxis, 80f, 100f);

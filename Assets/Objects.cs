@@ -7,11 +7,13 @@ public class Objects : MonoBehaviour
     private GameObject Entity;
     public GameObject FinishUI;
     [SerializeField] bool Init;
+    [SerializeField] float RotationSpeed;
     // Start is called before the first frame update
     void Start()
     {
         Entity = gameObject;
         Init = true;
+        if(RotationSpeed == 0f) {RotationSpeed = 0.5f;}
     }
 
     // Update is called once per frame
@@ -19,7 +21,7 @@ public class Objects : MonoBehaviour
     {
         if (Init && (Entity.name == "Collectible" || Entity.tag == "Finish"))
         {
-            Entity.transform.localEulerAngles += new Vector3(0, 0.5f, 0);
+            Entity.transform.localEulerAngles += new Vector3(0, RotationSpeed, 0);
         }
     }
 
