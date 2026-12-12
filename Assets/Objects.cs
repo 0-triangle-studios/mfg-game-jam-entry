@@ -30,9 +30,14 @@ public class Objects : MonoBehaviour
             gameObject.transform.SetParent(parent.transform, true);
             Init = false;
             gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezePosition;
+            gameObject.GetComponent<MeshRenderer>().material.SetFloat("_Metallic", 1f);
         } else {
             gameObject.transform.SetParent(null);
             gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
+            Material tmpmt = gameObject.GetComponent<MeshRenderer>().material;
+            tmpmt.SetFloat("_Metallic", 0f); 
+            //tmpmt.SetFloat("_Smoothness", 0f);
+            gameObject.GetComponent<MeshRenderer>().material = tmpmt;
         }
     }
 
