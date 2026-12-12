@@ -17,6 +17,7 @@ Second last day:
     Make All Required Levels
 Last day:
     Testing and Feedback
+        There is no way to know when you can/can't move or interact with something
     Final visual touches
     Final code tweaks
 Last hours:

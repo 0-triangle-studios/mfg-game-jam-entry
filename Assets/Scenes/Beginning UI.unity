@@ -1469,15 +1469,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Lead Dev: Tria-0
-
-    Lead Artist: Tria-0
-
-    Lead Music Artist: None
-
-
-    Special
-    thanks to: Penrose'
+  m_text: "Lead Dev: Tria-0\nLead Artist: Tria-0\nLead Music Artist: None\n\nDedicated
+    to: \nPenrose (itch.io user), \nlemonjooce111, CARZGOVROOM, SaylessTL (external
+    users)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2960,7 +2954,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c82d2ec38be1e8f4294b735008c54dae, type: 2}
+  - {fileID: 2100000, guid: 653afc90d3e92d293aaa1fde57f902db, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
