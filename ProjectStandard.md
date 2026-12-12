@@ -4,22 +4,23 @@ Features:
 Task List: 
 
 
-Third last day:
+~~Third last day:~~
     [] Create the object movement system and door system (redesign Entities.cs)
-    -: Create some levels
+    [] Create some levels
     [] Fix any remaining movement issues
-    Make an unclickable object system
+    [] Make an unclickable object system
 Second last day:
-    -- Make some meshes for the click pointer
+    **Make All Required Levels**
+    **Make/Import SFX**
     -- Make some bg music
-    Make SFX
+    -- Make some meshes for the click pointer
     [] Make some good, actually usable ui
-    Make All Required Levels
 Last day:
-    Testing and Feedback
+    // Testing and Feedback
         There is no way to know when you can/can't move or interact with something
-    Final visual touches
-    Final code tweaks
+        The interaction/jump distance "feels too short"
+    // Final visual touches
+    // Final code tweaks
 Last hours:
 
-((    "::" = half done, "[]" means fully done, "--" means attempted    ))
+((    "::" = half done, "[]" means fully done, "--" means attempted, "//" means ongoing    ))
