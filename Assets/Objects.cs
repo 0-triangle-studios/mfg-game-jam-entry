@@ -51,6 +51,7 @@ public class Objects : MonoBehaviour
         {
             if (x.gameObject.tag == "Player")
             {
+                Debug.Log("Finished");
                 FinishUI.GetComponent<StartUI>().ActivateFinish();
             }
         }

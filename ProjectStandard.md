@@ -11,7 +11,17 @@ Task List:
     [] Make an unclickable object system
 Second last day:
     **Make All Required Levels**
+        [] 0/1 - Movement
+        *2 - Doors*
+        *3 - Unclickables*
+        *4 - Difficult challenge*
+        *5 - Diabolical challenge*
     **Make/Import SFX**
+        [] BG music
+        *Jump effect*
+        *WhileInteracting effect*
+        *DoorOpening effect*
+    **Make an indicator for when you can/can't jump/interact**
     -- Make some bg music
     -- Make some meshes for the click pointer
     [] Make some good, actually usable ui
