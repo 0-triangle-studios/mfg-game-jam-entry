@@ -55,7 +55,7 @@ public class StartUI : MonoBehaviour
     void Update()
     {
         //pausing the game, the End UI also handles the pause ui
-        if (IsEndUI && Input.GetKeyDown(KeyCode.Escape) == true)
+        if (IsEndUI && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Q)))
         {
             ActivatePause();
         }

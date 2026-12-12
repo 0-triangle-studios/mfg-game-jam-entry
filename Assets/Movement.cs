@@ -6,15 +6,17 @@ public class Movement : MonoBehaviour
 {
     public float sen;
 
+    public int camdist;
+
     public Transform orient, player;
 
     Rigidbody playrb;
 
     float Xaxis, Yaxis;
 
-    public int camdist;
-
     public GameObject PauseMenu, canvas, ClickPointer;
+
+    public bool CanJump, CanInteract;
 
     float TimeSinceLastJump;
     void Start()
@@ -64,27 +66,29 @@ public class Movement : MonoBehaviour
         out RaycastHit item, 3f);
         //input
         TimeSinceLastJump += Time.deltaTime;
-        if (Input.GetKeyDown(KeyCode.Space) && TimeSinceLastJump >= 0f) {
-            //move the player
-            //tmpdist should be constant, only isn't because Sqrt() is a Runtime function
-            float tmpdist = 1f / Mathf.Sqrt(item.distance);
-            if (float.IsInfinity(tmpdist)) {tmpdist = 0f;}
-            TimeSinceLastJump = -tmpdist/2;
-            playrb.AddRelativeForce(-200 * tmpdist * transform.forward, ForceMode.Force);
-            //create marker object
-            ClickPointer.GetComponent<ClickPointer>().SummonClickPointer(item.point, item.normal, tmpdist/2);
+        if (TimeSinceLastJump >= 0f && item.collider.gameObject.tag == "Untagged") {
+            CanJump = true;
+            if (Input.GetKeyDown(KeyCode.Space)) {
+                //move the player
+                //tmpdist should be constant, only isn't because Sqrt() is a Runtime function
+                float tmpdist = 1f / Mathf.Sqrt(item.distance);
+                if (float.IsInfinity(tmpdist)) {tmpdist = 0f;}
+                TimeSinceLastJump = -tmpdist/2;
+                playrb.AddRelativeForce(-200 * tmpdist * transform.forward, ForceMode.Force);
+                //create marker object
+                ClickPointer.GetComponent<ClickPointer>().SummonClickPointer(item.point, item.normal, tmpdist/2);
+            }
+        } else { 
+            CanJump = false; 
         }
+        CanInteract = (item.collider.gameObject.tag == "GameController");
         //items
         if (Input.GetKeyDown(KeyCode.E))
         {
             Debug.Log("map");
-            if (item.collider.gameObject.tag == "GameController")
+            if (CanInteract)
             {
                 item.collider.gameObject.GetComponent<Objects>().UseAsItem(true, gameObject);
-            }
-            if (item.collider.gameObject.name == "Door")
-            {
-                item.collider.gameObject.GetComponent<Entities>().enabled = true;
             }
         }
     }

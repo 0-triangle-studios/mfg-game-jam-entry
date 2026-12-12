@@ -40,7 +40,7 @@ public class Objects : MonoBehaviour
         if (x.gameObject.tag == "GameController") {
             x.gameObject.GetComponent<Entities>().enabled = true;
             GameObject.Destroy(gameObject);
-        } else if (x.gameObject.tag == "Untagged") {
+        } else if (x.gameObject.tag == "Untagged" || x.gameObject.tag == "Respawn") {
             UseAsItem(false, null);
         }
     }
