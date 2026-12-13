@@ -5667,6 +5667,11 @@ PrefabInstance:
       propertyPath: m_text
       value: Level Two
       objectReference: {fileID: 0}
+    - target: {fileID: 906679120045993752, guid: 172af9963be38e9539efb24ff3272ef8,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: LV2
+      objectReference: {fileID: 0}
     - target: {fileID: 1277137479825089753, guid: 172af9963be38e9539efb24ff3272ef8,
         type: 3}
       propertyPath: m_Name
@@ -5740,7 +5745,7 @@ PrefabInstance:
     - target: {fileID: 8075543430781524249, guid: 172af9963be38e9539efb24ff3272ef8,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: LVL3
+      value: LV3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
