@@ -4,24 +4,32 @@ using UnityEngine;
 
 public class Objects : MonoBehaviour
 {
-    private GameObject Entity;
+    GameObject Entity;
     public GameObject FinishUI;
     [SerializeField] bool Init;
     [SerializeField] float RotationSpeed;
+    [SerializeField] Vector4 InitMtr;
     // Start is called before the first frame update
     void Start()
     {
+        //now that I think about it, Entity variable may have no use
         Entity = gameObject;
         Init = true;
         if(RotationSpeed == 0f) {RotationSpeed = 0.5f;}
+        InitMtr = Entity.GetComponent<MeshRenderer>().material.color;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (Init && (Entity.name == "Collectible" || Entity.tag == "Finish"))
+        if (Entity.name == "Collectible" || Entity.tag == "Finish")
         {
-            Entity.transform.localEulerAngles += new Vector3(0, RotationSpeed, 0);
+            if (Init) {
+                Entity.transform.localEulerAngles += new Vector3(0, RotationSpeed, 0);
+            } 
+            if (!GameObject.Find("Main Camera").GetComponent<Movement>().CanInteract) {
+                gameObject.GetComponent<MeshRenderer>().material.color = InitMtr;
+            }
         }
     }
 
@@ -30,14 +38,9 @@ public class Objects : MonoBehaviour
             gameObject.transform.SetParent(parent.transform, true);
             Init = false;
             gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezePosition;
-            gameObject.GetComponent<MeshRenderer>().material.SetFloat("_Metallic", 1f);
         } else {
             gameObject.transform.SetParent(null);
-            gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
-            Material tmpmt = gameObject.GetComponent<MeshRenderer>().material;
-            tmpmt.SetFloat("_Metallic", 0f); 
-            //tmpmt.SetFloat("_Smoothness", 0f);
-            gameObject.GetComponent<MeshRenderer>().material = tmpmt;
+            gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;    
         }
     }
 

@@ -22,8 +22,7 @@ Second last day:
         *Jump effect*
         *WhileInteracting effect*
         *DoorOpening effect*
-    **Make an indicator for when you can/can't jump/interact**
-        [] Can/can't jump
+    [] Make an indicator for when you can/can't jump/interact
     **Make an indicator of which direction you're facing**
     -- Make some bg music
     -- Make some meshes for the click pointer

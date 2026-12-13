@@ -99,13 +99,14 @@ public class Movement : MonoBehaviour
         }
         CanInteract = (FacingObject && item.collider.gameObject.tag == "GameController");
         //items
-        if (Input.GetKeyDown(KeyCode.E))
+        if (CanInteract && item.collider.gameObject.name == "Collectible")
         {
             Debug.Log("map");
-            if (CanInteract)
+            if (Input.GetKeyDown(KeyCode.E))
             {
                 item.collider.gameObject.GetComponent<Objects>().UseAsItem(true, gameObject);
             }
+            item.collider.gameObject.GetComponent<MeshRenderer>().material.color = new Vector4(0.3f,1f, 0.3f, 1f); 
         }
     }
     public void CamReset(int Amount)
