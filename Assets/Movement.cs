@@ -84,7 +84,7 @@ public class Movement : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Space)) {
                 //move the player
                 TimeSinceLastJump = -tmpdist/2;
-                playrb.AddRelativeForce(-200 * tmpdist * transform.forward, ForceMode.Force);
+                playrb.AddRelativeForce(-250 * tmpdist * transform.forward, ForceMode.Force);
                 //create marker object
                 cptr.SummonClickPointer(item.point, item.normal, tmpdist/2);
             } else {

@@ -38,9 +38,11 @@ public class Objects : MonoBehaviour
             gameObject.transform.SetParent(parent.transform, true);
             Init = false;
             gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezePosition;
+            gameObject.GetComponent<AudioSource>().enabled = true;
         } else {
             gameObject.transform.SetParent(null);
-            gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;    
+            gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
+            gameObject.GetComponent<AudioSource>().enabled = false; 
         }
     }
 
