@@ -79,7 +79,7 @@ public class Movement : MonoBehaviour
             CanJump = true;
             ClickPointer cptr = ClickPointer.GetComponent<ClickPointer>();
             //tmpdist should be constant, only isn't because Sqrt() is a Runtime function
-            float tmpdist = 1f / Mathf.Sqrt(item.distance);
+            float tmpdist = 1f / Mathf.Sqrt(item.distance * 2);
             if (float.IsInfinity(tmpdist)) {tmpdist = 0f;}
             if (Input.GetKeyDown(KeyCode.Space)) {
                 //move the player
