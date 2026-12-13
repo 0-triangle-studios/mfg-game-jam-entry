@@ -12,15 +12,14 @@ Task List:
 Second last day:
     **Make All Required Levels**
         [] 0/1 - Movement
-        *2 - Doors*
-        *3 - Unclickables*
-        *4 - Difficult challenge*
+        [] 2 - Doors
+        [] 3 - Unclickables
         *5 - Diabolical challenge*
     **Make/Import SFX**
         [] BG music
         [] Level complete effect
-        *Jump effect*
-        *WhileInteracting effect*
+        :: Jump effect
+        [] WhileInteracting effect
         *DoorOpening effect*
     [] Make an indicator for when you can/can't jump/interact
     **Make an indicator of which direction you're facing**

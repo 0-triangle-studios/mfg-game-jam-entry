@@ -14,6 +14,7 @@ public class Entities : MonoBehaviour
         Entity = gameObject;
         initpos = Entity.transform.position;
         initrot = Entity.transform.localEulerAngles;
+        gameObject.GetComponent<BoxCollider>().enabled = false;
     }
 
     // Update is called once per frame

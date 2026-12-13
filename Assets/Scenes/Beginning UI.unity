@@ -3207,6 +3207,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76eb251523bc3654c86a38a1157cf2c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pos: {x: 0, y: 0, z: 0}
+  dir: {x: 0, y: 0, z: 0}
 --- !u!65 &797134382
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4347,7 +4349,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1249442518
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5864,6 +5866,7 @@ MonoBehaviour:
   FinishUI: {fileID: 0}
   Init: 0
   RotationSpeed: 0.2
+  InitMtr: {x: 0, y: 0, z: 0, w: 0}
 --- !u!82 &1847771061
 AudioSource:
   m_ObjectHideFlags: 0

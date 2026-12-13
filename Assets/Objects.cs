@@ -6,6 +6,7 @@ public class Objects : MonoBehaviour
 {
     GameObject Entity;
     public GameObject FinishUI;
+    Vector3 OrigPos;
     [SerializeField] bool Init;
     [SerializeField] float RotationSpeed;
     [SerializeField] Vector4 InitMtr;
@@ -17,6 +18,7 @@ public class Objects : MonoBehaviour
         Init = true;
         if(RotationSpeed == 0f) {RotationSpeed = 0.5f;}
         InitMtr = Entity.GetComponent<MeshRenderer>().material.color;
+        OrigPos = gameObject.transform.position;
     }
 
     // Update is called once per frame
@@ -30,6 +32,9 @@ public class Objects : MonoBehaviour
             if (!GameObject.Find("Main Camera").GetComponent<Movement>().CanInteract) {
                 gameObject.GetComponent<MeshRenderer>().material.color = InitMtr;
             }
+        }
+        if ((OrigPos - gameObject.transform.position).magnitude > 100f) {
+            gameObject.transform.position = OrigPos;
         }
     }
 
