@@ -30,6 +30,7 @@ public class StartUI : MonoBehaviour
         GameMenu.SetActive(false);
         //show finish ui
         OutGood.SetActive(true);
+        gameObject.GetComponent<AudioSource>().enabled = true;
         Cursor.lockState = CursorLockMode.None;
         GameObject.Find("Main Camera").GetComponent<Movement>().enabled = false;
     }

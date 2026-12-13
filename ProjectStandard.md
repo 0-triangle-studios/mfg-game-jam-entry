@@ -18,10 +18,13 @@ Second last day:
         *5 - Diabolical challenge*
     **Make/Import SFX**
         [] BG music
+        [] Level complete effect
         *Jump effect*
         *WhileInteracting effect*
         *DoorOpening effect*
     **Make an indicator for when you can/can't jump/interact**
+        [] Can/can't jump
+    **Make an indicator of which direction you're facing**
     -- Make some bg music
     -- Make some meshes for the click pointer
     [] Make some good, actually usable ui

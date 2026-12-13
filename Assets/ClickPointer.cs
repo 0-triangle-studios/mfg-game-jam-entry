@@ -26,6 +26,7 @@ public class ClickPointer : MonoBehaviour
     {
         //Do the scale and fade thing and delete when done
         if (!IsOriginal) {
+            ball.GetComponent<MeshRenderer>().enabled = true;
             if (halo.localScale == OrigHaloScale * 2
                 && ball.localScale == OrigBallScale / 2
                 && ball.GetComponent<MeshRenderer>().material.color.a == 0

@@ -19,16 +19,21 @@ public class Movement : MonoBehaviour
     public bool CanJump, CanInteract;
 
     float TimeSinceLastJump;
+
+    Vector3 ClickPointerInitSize;
     void Start()
     {// setting up
+        //camera
         Yaxis = 180;
-        Xaxis = 0;
-        Debug.Log(Yaxis.ToString() + "  " + Xaxis.ToString());
+        Xaxis = 0;        
+        camdist = 0;
+        //cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = true;
-        camdist = 0;
+        //player
         playrb = player.GetComponent<Rigidbody>();
         TimeSinceLastJump = 0;
+        ClickPointerInitSize = ClickPointer.transform.localScale;
     }
 
     void Update()
@@ -60,28 +65,39 @@ public class Movement : MonoBehaviour
         camdist = Mathf.Clamp(camdist, 0, 4);
 
         //handling items and input
-        Physics.Raycast(
+        //store output of Raycast in bool to avoid null reference error
+        bool FacingObject = Physics.Raycast(
             orient.transform.position, 
             gameObject.transform.forward, 
         out RaycastHit item, 3f);
         //input
         TimeSinceLastJump += Time.deltaTime;
-        if (TimeSinceLastJump >= 0f && item.collider.gameObject.tag == "Untagged") {
+        if (FacingObject 
+            && (item.collider.gameObject.tag == "Untagged") 
+            && TimeSinceLastJump >= 0f
+        ) {
             CanJump = true;
+            ClickPointer cptr = ClickPointer.GetComponent<ClickPointer>();
+            //tmpdist should be constant, only isn't because Sqrt() is a Runtime function
+            float tmpdist = 1f / Mathf.Sqrt(item.distance);
+            if (float.IsInfinity(tmpdist)) {tmpdist = 0f;}
             if (Input.GetKeyDown(KeyCode.Space)) {
                 //move the player
-                //tmpdist should be constant, only isn't because Sqrt() is a Runtime function
-                float tmpdist = 1f / Mathf.Sqrt(item.distance);
-                if (float.IsInfinity(tmpdist)) {tmpdist = 0f;}
                 TimeSinceLastJump = -tmpdist/2;
                 playrb.AddRelativeForce(-200 * tmpdist * transform.forward, ForceMode.Force);
                 //create marker object
-                ClickPointer.GetComponent<ClickPointer>().SummonClickPointer(item.point, item.normal, tmpdist/2);
+                cptr.SummonClickPointer(item.point, item.normal, tmpdist/2);
+            } else {
+                //move the original as a click guide
+                ClickPointer.transform.position = item.point;
+                ClickPointer.transform.rotation = Quaternion.LookRotation(item.normal);
+                ClickPointer.transform.localScale = ClickPointerInitSize * tmpdist/2;
             }
         } else { 
             CanJump = false; 
+            ClickPointer.transform.position = new Vector3(0,0,0);
         }
-        CanInteract = (item.collider.gameObject.tag == "GameController");
+        CanInteract = (FacingObject && item.collider.gameObject.tag == "GameController");
         //items
         if (Input.GetKeyDown(KeyCode.E))
         {
