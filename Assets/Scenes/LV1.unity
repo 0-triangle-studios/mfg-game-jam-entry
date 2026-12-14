@@ -1437,12 +1437,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &424242494 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4805880242218220213, guid: 24ed9bf405c9f6d64aa074f9ef270287,
-    type: 3}
-  m_PrefabInstance: {fileID: 7571009635097631914}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &455339137 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 925676196160461861, guid: 24ed9bf405c9f6d64aa074f9ef270287,
@@ -1855,11 +1849,6 @@ PrefabInstance:
       propertyPath: m_text
       value: You have finished Level One
       objectReference: {fileID: 0}
-    - target: {fileID: 7171928795192551540, guid: 172af9963be38e9539efb24ff3272ef8,
-        type: 3}
-      propertyPath: orient
-      value: 
-      objectReference: {fileID: 424242494}
     - target: {fileID: 7171928795192551540, guid: 172af9963be38e9539efb24ff3272ef8,
         type: 3}
       propertyPath: player

@@ -1067,6 +1067,7 @@ MonoBehaviour:
   FinishUI: {fileID: 1124718626}
   Init: 0
   RotationSpeed: 0
+  InitMtr: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &243723048
 GameObject:
   m_ObjectHideFlags: 0
@@ -2366,11 +2367,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7171928795192551540, guid: 172af9963be38e9539efb24ff3272ef8,
-        type: 3}
-      propertyPath: orient
-      value: 
-      objectReference: {fileID: 424242494}
     - target: {fileID: 7171928795192551540, guid: 172af9963be38e9539efb24ff3272ef8,
         type: 3}
       propertyPath: player
