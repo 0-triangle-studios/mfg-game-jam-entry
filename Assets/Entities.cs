@@ -14,7 +14,6 @@ public class Entities : MonoBehaviour
         Entity = gameObject;
         initpos = Entity.transform.position;
         initrot = Entity.transform.localEulerAngles;
-        gameObject.GetComponent<BoxCollider>().enabled = false;
     }
 
     // Update is called once per frame
@@ -32,7 +31,9 @@ public class Entities : MonoBehaviour
                 //fast open
                 if (++i <= 32) {
                     Entity.transform.localEulerAngles = initrot + (dir * i / 32f);
-                }
+                } else {
+                    gameObject.GetComponent<BoxCollider>().enabled = false;
+                }        
                 Entity.transform.position = Vector3.MoveTowards(Entity.transform.position, initpos + pos, 0.05f);
             }
             else

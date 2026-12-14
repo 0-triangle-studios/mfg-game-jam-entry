@@ -62,13 +62,11 @@ public class Objects : MonoBehaviour
 
     void OnTriggerEnter(Collider x)
     {
-        if (Entity.tag == "Finish")
+        if (Entity.tag == "Finish" && x.gameObject.tag == "Player")
         {
-            if (x.gameObject.tag == "Player")
-            {
-                Debug.Log("Finished");
-                FinishUI.GetComponent<StartUI>().ActivateFinish();
-            }
+            //    Debug.Log("Finished");
+            FinishUI.GetComponent<StartUI>().ActivateFinish();
         }
+        
     }
 }

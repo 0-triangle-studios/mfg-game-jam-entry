@@ -45,6 +45,8 @@ public class ClickPointer : MonoBehaviour
     }
 
     public void SummonClickPointer(Vector3 pos, Vector3 fdir, float size) {
+        //activate sound
+        gameObject.GetComponent<AudioSource>().enabled = true;
         //setup click pointer object
         GameObject summoned = GameObject.Instantiate(gameObject, pos, Quaternion.LookRotation(fdir));
         summoned.transform.localScale *= size;

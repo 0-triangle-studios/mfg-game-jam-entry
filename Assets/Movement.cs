@@ -52,7 +52,7 @@ public class Movement : MonoBehaviour
 
         //moving camera
         transform.rotation = Quaternion.Euler(Xaxis, Yaxis, 0);
-        orient.rotation = Quaternion.Euler(0, Yaxis, 0);
+        orient.rotation = Quaternion.Euler(0, 0, Yaxis);
         transform.position = player.position + new Vector3(0, camdist, 0);
         if (Input.GetKeyDown(KeyCode.G))
         {
@@ -67,7 +67,7 @@ public class Movement : MonoBehaviour
         //handling items and input
         //store output of Raycast in bool to avoid null reference error
         bool FacingObject = Physics.Raycast(
-            orient.transform.position, 
+            player.transform.position, 
             gameObject.transform.forward, 
         out RaycastHit item, 3f);
         //input
@@ -112,5 +112,10 @@ public class Movement : MonoBehaviour
     public void CamReset(int Amount)
     {
         camdist = Amount;
+    }
+    void OnTriggerEnter(Collider x) {
+        if (x.gameObject.tag != "GameController" || x.gameObject.tag != "Player") {
+            CamReset(0);
+        }
     }
 }

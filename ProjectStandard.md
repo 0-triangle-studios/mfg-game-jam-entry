@@ -14,7 +14,7 @@ Second last day:
         [] 0/1 - Movement
         [] 2 - Doors
         [] 3 - Unclickables
-        *5 - Diabolical challenge*
+        *:: 5 - Diabolical challenge*
     **Make/Import SFX**
         [] BG music
         [] Level complete effect
@@ -22,7 +22,7 @@ Second last day:
         [] WhileInteracting effect
         *DoorOpening effect*
     [] Make an indicator for when you can/can't jump/interact
-    **Make an indicator of which direction you're facing**
+    [] Make an indicator of which direction you're facing
     -- Make some bg music
     -- Make some meshes for the click pointer
     [] Make some good, actually usable ui
